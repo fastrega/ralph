@@ -21,7 +21,8 @@ cd flowchart && npm run build
 
 - `ralph.sh` - The bash loop that spawns fresh Amp instances
 - `prompt.md` - Instructions given to each Amp instance
-- `prd.json.example` - Example PRD format
+- `prd.json.example` - Example PRD format (simple task priority system)
+- `examples/prd-ocma.json` - Complex example PRD for Omni-Channel Marketing Automator
 - `flowchart/` - Interactive React Flow diagram explaining how Ralph works
 
 ## Flowchart
@@ -35,9 +36,31 @@ npm install
 npm run dev
 ```
 
+## Examples
+
+### OCMA (Omni-Channel Marketing Automator)
+
+See `examples/prd-ocma.json` for a comprehensive example demonstrating Ralph's ability to build complex, multi-integration systems.
+
+**Tech Stack:**
+- Node.js/TypeScript backend
+- Twilio (SMS/Voice), Gmail API integrations
+- OpenAI/Anthropic for AI research agent with RAG
+- ChromaDB vector database for knowledge base
+- Playwright for social media automation (Facebook, LinkedIn, TikTok)
+
+**Features:**
+- Automated lead outreach via Email, SMS, Voice
+- Social platform monitoring with AI-powered auto-replies
+- Campaign management and execution
+- 28 user stories, each right-sized for single iteration
+
+This PRD demonstrates how to structure a complex project with multiple external integrations, AI capabilities, and browser automation into manageable, testable increments.
+
 ## Patterns
 
 - Each iteration spawns a fresh Amp instance with clean context
 - Memory persists via git history, `progress.txt`, and `prd.json`
 - Stories should be small enough to complete in one context window
 - Always update AGENTS.md with discovered patterns for future iterations
+- For complex multi-integration projects, group stories by infrastructure → integrations → features → testing
