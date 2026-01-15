@@ -1,0 +1,441 @@
+{
+  "project": "OCMA",
+  "branchName": "claude/setup-ocma-platform-B2vtO",
+  "description": "Omni-Channel Marketing Automator - Automated lead outreach via Email, SMS, Voice, and social media monitoring with AI-powered research capabilities",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Initialize Node.js/TypeScript project structure",
+      "description": "As a developer, I need a properly configured TypeScript Node.js project so I can start building OCMA.",
+      "acceptanceCriteria": [
+        "Create package.json with name 'ocma' and initial dependencies (typescript, @types/node, ts-node)",
+        "Create tsconfig.json with strict mode and ES2022 target",
+        "Create src/ directory with src/index.ts entry point",
+        "Add npm scripts: dev, build, test",
+        "Create .gitignore for node_modules, dist, .env",
+        "Typecheck passes with 'npm run typecheck' or 'tsc --noEmit'"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Add environment configuration management",
+      "description": "As a developer, I need to manage API keys and configuration securely.",
+      "acceptanceCriteria": [
+        "Install dotenv package",
+        "Create .env.example with all required config keys (TWILIO_*, GMAIL_*, OPENAI_API_KEY, etc.)",
+        "Create src/config.ts that loads and validates environment variables",
+        "Throw clear errors if required config is missing",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Set up logging infrastructure",
+      "description": "As a developer, I need structured logging so I can debug and monitor OCMA.",
+      "acceptanceCriteria": [
+        "Install pino logger",
+        "Create src/logger.ts with configured logger instance",
+        "Support log levels: debug, info, warn, error",
+        "Format logs as JSON for production parsing",
+        "Export logger for use across the app",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Create Lead data model and in-memory storage",
+      "description": "As a developer, I need to store and retrieve lead information.",
+      "acceptanceCriteria": [
+        "Create src/models/Lead.ts with interface: id, name, email, phone, status, createdAt, lastContactedAt",
+        "Create src/storage/LeadStore.ts with in-memory Map storage",
+        "Implement methods: addLead, getLead, getAllLeads, updateLead",
+        "Export singleton instance for app-wide use",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Integrate Twilio SDK for SMS",
+      "description": "As a marketer, I need to send SMS messages to leads.",
+      "acceptanceCriteria": [
+        "Install twilio package",
+        "Create src/integrations/twilio.ts with TwilioClient class",
+        "Implement sendSMS(to: string, message: string) method",
+        "Handle Twilio errors and log them",
+        "Add TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER to .env.example",
+        "Typecheck passes"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Integrate Twilio for Voice calls",
+      "description": "As a marketer, I need to make automated voice calls to leads.",
+      "acceptanceCriteria": [
+        "Extend src/integrations/twilio.ts with makeCall method",
+        "Accept parameters: to, twiMLUrl (for voice script)",
+        "Log call SID and status",
+        "Handle call failures gracefully",
+        "Typecheck passes"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-007",
+      "title": "Integrate Gmail API for email sending",
+      "description": "As a marketer, I need to send emails to leads via Gmail.",
+      "acceptanceCriteria": [
+        "Install googleapis package",
+        "Create src/integrations/gmail.ts with GmailClient class",
+        "Implement sendEmail(to: string, subject: string, body: string) method",
+        "Use OAuth2 authentication with refresh tokens",
+        "Add GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN to .env.example",
+        "Typecheck passes"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-008",
+      "title": "Integrate OpenAI SDK for AI research",
+      "description": "As a system, I need to use AI to research and answer complex queries.",
+      "acceptanceCriteria": [
+        "Install openai package",
+        "Create src/agents/researcher.ts with ResearcherAgent class",
+        "Implement query(question: string): Promise<string> method",
+        "Use GPT-4 or latest model for research",
+        "Add OPENAI_API_KEY to .env.example",
+        "Typecheck passes"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-009",
+      "title": "Integrate Anthropic SDK as alternative AI provider",
+      "description": "As a developer, I want to support Anthropic Claude as an alternative to OpenAI.",
+      "acceptanceCriteria": [
+        "Install @anthropic-ai/sdk package",
+        "Extend src/agents/researcher.ts to support both OpenAI and Anthropic",
+        "Add AI_PROVIDER config option (openai | anthropic)",
+        "Use Claude 3.5 Sonnet when Anthropic is selected",
+        "Add ANTHROPIC_API_KEY to .env.example",
+        "Typecheck passes"
+      ],
+      "priority": 9,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-010",
+      "title": "Set up ChromaDB vector database",
+      "description": "As a developer, I need a vector database to store and query internal documentation.",
+      "acceptanceCriteria": [
+        "Install chromadb package",
+        "Create src/knowledge/vectorStore.ts with VectorStore class",
+        "Implement methods: addDocument, queryDocuments",
+        "Initialize ChromaDB collection on startup",
+        "Use in-memory ChromaDB for simplicity (no external service)",
+        "Typecheck passes"
+      ],
+      "priority": 10,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-011",
+      "title": "Implement document embedding pipeline",
+      "description": "As a system, I need to convert documents into embeddings for vector search.",
+      "acceptanceCriteria": [
+        "Create src/knowledge/embeddings.ts",
+        "Use OpenAI or Anthropic embeddings API",
+        "Implement generateEmbedding(text: string): Promise<number[]>",
+        "Chunk large documents into manageable sizes (e.g., 500 tokens)",
+        "Store embeddings in ChromaDB",
+        "Typecheck passes"
+      ],
+      "priority": 11,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-012",
+      "title": "Build AI Researcher with RAG capabilities",
+      "description": "As a marketer, I want AI to answer questions using internal documentation.",
+      "acceptanceCriteria": [
+        "Extend src/agents/researcher.ts with RAG (Retrieval-Augmented Generation)",
+        "Query vector store for relevant documents before answering",
+        "Pass retrieved context to LLM with user question",
+        "Return AI-generated answer with sources",
+        "Typecheck passes"
+      ],
+      "priority": 12,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-013",
+      "title": "Create lead outreach orchestrator",
+      "description": "As a marketer, I need to automatically contact leads via their preferred channel.",
+      "acceptanceCriteria": [
+        "Create src/orchestrator/outreach.ts with OutreachOrchestrator class",
+        "Implement contactLead(leadId: string, channel: 'email' | 'sms' | 'voice', message: string)",
+        "Route to appropriate integration (Gmail, Twilio SMS, Twilio Voice)",
+        "Update lead's lastContactedAt timestamp",
+        "Log all outreach attempts",
+        "Typecheck passes"
+      ],
+      "priority": 13,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-014",
+      "title": "Install Playwright for browser automation",
+      "description": "As a developer, I need browser automation capabilities for social media monitoring.",
+      "acceptanceCriteria": [
+        "Install playwright package",
+        "Run npx playwright install to download browsers",
+        "Create src/automation/browser.ts with BrowserManager class",
+        "Implement methods: launch, close, newPage",
+        "Use headless mode by default",
+        "Typecheck passes"
+      ],
+      "priority": 14,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-015",
+      "title": "Build Facebook monitoring automation",
+      "description": "As a marketer, I want to monitor Facebook pages for engagement opportunities.",
+      "acceptanceCriteria": [
+        "Create src/automation/facebook.ts with FacebookMonitor class",
+        "Implement login(username: string, password: string) using Playwright",
+        "Implement checkNotifications(): Promise<Notification[]>",
+        "Parse notification text, author, and link",
+        "Add FB_EMAIL and FB_PASSWORD to .env.example",
+        "Typecheck passes"
+      ],
+      "priority": 15,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-016",
+      "title": "Build LinkedIn monitoring automation",
+      "description": "As a marketer, I want to monitor LinkedIn for comments and messages.",
+      "acceptanceCriteria": [
+        "Create src/automation/linkedin.ts with LinkedInMonitor class",
+        "Implement login and checkMessages methods",
+        "Parse incoming messages and connection requests",
+        "Handle LinkedIn's anti-bot detection carefully",
+        "Add LI_EMAIL and LI_PASSWORD to .env.example",
+        "Typecheck passes"
+      ],
+      "priority": 16,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-017",
+      "title": "Build TikTok monitoring automation",
+      "description": "As a marketer, I want to monitor TikTok comments and messages.",
+      "acceptanceCriteria": [
+        "Create src/automation/tiktok.ts with TikTokMonitor class",
+        "Implement login and checkComments methods",
+        "Parse comment author, text, and video URL",
+        "Handle rate limiting and session management",
+        "Add TIKTOK_EMAIL and TIKTOK_PASSWORD to .env.example",
+        "Typecheck passes"
+      ],
+      "priority": 17,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-018",
+      "title": "Create auto-reply engine",
+      "description": "As a marketer, I want AI to automatically reply to social media engagement.",
+      "acceptanceCriteria": [
+        "Create src/agents/autoReply.ts with AutoReplyAgent class",
+        "Accept notification/message and use AI to generate contextual reply",
+        "Implement generateReply(context: string, userMessage: string): Promise<string>",
+        "Use OpenAI or Anthropic to generate friendly, on-brand responses",
+        "Include safety check to avoid inappropriate replies",
+        "Typecheck passes"
+      ],
+      "priority": 18,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-019",
+      "title": "Build social media reply poster",
+      "description": "As a system, I need to post AI-generated replies back to social platforms.",
+      "acceptanceCriteria": [
+        "Extend Facebook, LinkedIn, TikTok monitor classes with postReply methods",
+        "Accept reply text and target (comment ID, message thread, etc.)",
+        "Use Playwright to navigate and submit reply forms",
+        "Confirm reply was posted successfully",
+        "Typecheck passes"
+      ],
+      "priority": 19,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-020",
+      "title": "Create main OCMA orchestrator loop",
+      "description": "As a system, I need a main loop that coordinates all automation tasks.",
+      "acceptanceCriteria": [
+        "Update src/index.ts with main async function",
+        "Every N minutes: check social platforms, generate replies, post replies",
+        "Log each cycle's activities",
+        "Handle errors gracefully without crashing the loop",
+        "Add configurable POLL_INTERVAL_MINUTES to .env.example",
+        "Typecheck passes"
+      ],
+      "priority": 20,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-021",
+      "title": "Add campaign management",
+      "description": "As a marketer, I want to create and manage outreach campaigns.",
+      "acceptanceCriteria": [
+        "Create src/models/Campaign.ts interface: id, name, message, targetLeadIds, status",
+        "Create src/storage/CampaignStore.ts with in-memory storage",
+        "Implement createCampaign, getCampaign, getAllCampaigns methods",
+        "Typecheck passes"
+      ],
+      "priority": 21,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-022",
+      "title": "Implement campaign execution",
+      "description": "As a marketer, I want to execute campaigns that contact all target leads.",
+      "acceptanceCriteria": [
+        "Create src/orchestrator/campaign.ts with CampaignExecutor class",
+        "Implement executeCampaign(campaignId: string): Promise<void>",
+        "Iterate through target leads and use OutreachOrchestrator",
+        "Update campaign status to 'running' then 'completed'",
+        "Log results and any failures",
+        "Typecheck passes"
+      ],
+      "priority": 22,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-023",
+      "title": "Add unit tests for Lead store",
+      "description": "As a developer, I need confidence that lead storage works correctly.",
+      "acceptanceCriteria": [
+        "Install vitest testing framework",
+        "Create tests/storage/LeadStore.test.ts",
+        "Test addLead, getLead, updateLead methods",
+        "Assert correct behavior for valid and invalid inputs",
+        "All tests pass with 'npm test'"
+      ],
+      "priority": 23,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-024",
+      "title": "Add unit tests for AI Researcher",
+      "description": "As a developer, I need to verify AI integration works correctly.",
+      "acceptanceCriteria": [
+        "Create tests/agents/researcher.test.ts",
+        "Mock OpenAI/Anthropic API calls",
+        "Test query method returns reasonable responses",
+        "Test error handling for API failures",
+        "All tests pass"
+      ],
+      "priority": 24,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-025",
+      "title": "Add integration tests for outreach flow",
+      "description": "As a developer, I need to verify the full outreach pipeline works.",
+      "acceptanceCriteria": [
+        "Create tests/integration/outreach.test.ts",
+        "Mock Twilio and Gmail APIs",
+        "Test full flow: create lead → execute campaign → verify contact attempts",
+        "Assert lead lastContactedAt is updated",
+        "All tests pass"
+      ],
+      "priority": 25,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-026",
+      "title": "Create README with setup instructions",
+      "description": "As a developer, I need clear documentation to set up and run OCMA.",
+      "acceptanceCriteria": [
+        "Create README.md with project overview",
+        "Document all environment variables and how to obtain API keys",
+        "Include setup steps: npm install, copy .env.example to .env, npm run dev",
+        "Add usage examples for key features",
+        "Document architecture and main components"
+      ],
+      "priority": 26,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-027",
+      "title": "Add progress tracking system",
+      "description": "As Ralph, I need to track progress across iterations.",
+      "acceptanceCriteria": [
+        "Create progress.txt at project root (if not exists)",
+        "Append learnings after each user story completion",
+        "Format: timestamp, story ID, key insights, gotchas discovered",
+        "File persists across Ralph iterations for context"
+      ],
+      "priority": 27,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-028",
+      "title": "Update AGENTS.md with OCMA patterns",
+      "description": "As a future developer, I need to understand OCMA's architecture and patterns.",
+      "acceptanceCriteria": [
+        "Create or update AGENTS.md with OCMA-specific guidance",
+        "Document: project structure, key design decisions, integration patterns",
+        "Add gotchas: rate limiting, anti-bot detection, API quotas",
+        "Include example workflows for common tasks",
+        "Note dependencies between components"
+      ],
+      "priority": 28,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
